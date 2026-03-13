@@ -10,10 +10,14 @@ png_options = InfoObject()
 png_options.setProperty("alpha", True)
 png_options.setProperty("compression", 9)
 
-for file in os.listdir(input_folder):
-    if file.lower().endswith((".png", ".jpg", ".jpeg")):
+files = [f for f in os.listdir(input_folder) if f.lower().endswith((".png", ".jpg", ".jpeg"))]
+total = len(files)
+print(f"Found {total} image(s) in {input_folder}")
+
+for i, file in enumerate(files, 1):
 
         path = os.path.join(input_folder, file)
+        print(f"[{i}/{total}] Processing: {file}")
 
         doc = app.openDocument(path)
         doc.setBatchmode(True)
@@ -35,7 +39,9 @@ for file in os.listdir(input_folder):
         )
 
         doc.exportImage(output, png_options)
+        print(f"[{i}/{total}] Saved: {output}")
 
         doc.close()
 
+print(f"Done! {total} image(s) processed.")
 app.createDocument(1280, 720, "Untitled", "RGBA", "U8", "", 100)
